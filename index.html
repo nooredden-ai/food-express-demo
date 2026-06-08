@@ -3,31 +3,996 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المتجر الإلكتروني</title>
-  <meta name="description" content="تسوق أونلاين بأفضل الأسعار" />
+  <title>Food Express | اطلب وجبتك المفضلة</title>
+  <meta name="description" content="Food Express – منصة طلب الطعام الأولى. برجر، بيتزا، مشويات، ساندويشات وحلويات مع توصيل سريع وساخن لباب منزلك." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link id="theme-stylesheet" rel="stylesheet" href="/themes/calm.css" />
-  <link id="store-favicon" rel="icon" type="image/png" href="/favicon.png" />
+  <link id="theme-stylesheet" rel="stylesheet" href="/themes/noorlabs-signature.css" />
+  <link id="store-favicon" rel="icon" type="image/png" href="/images/branding/foodexpress-logo.png" />
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ====== FOOD EXPRESS — INLINE OVERRIDES ====== */
+    :root {
+      --primary:   #E63946;
+      --secondary: #F4A261;
+      --accent:    #2A9D8F;
+      --bg:        #FFFDF8;
+      --surface:   #ffffff;
+      --border:    #F0EBE0;
+      --text:      #1A1A2E;
+      --text-light:#6B7280;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255,253,248,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #F0EBE0;
+      box-shadow: 0 2px 12px rgba(230,57,70,0.06);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 66px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo .store-logo-img {
+      height: 48px;
+      width: auto;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 12px 30px rgba(230,57,70,0.18);
+    }
+    .logo #store-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #E63946;
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: -0.5px;
+      display: block;
+      line-height: 1.05;
+    }
+    .logo .subtitle {
+      font-size: 0.82rem;
+      color: #475569;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+    .logo .fallback-brand {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.1;
+      color: #E63946;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .logo .fallback-brand span:first-child { font-size: 1rem; }
+    .logo .fallback-brand span:last-child { font-size: 0.82rem; color: #475569; }
+    .logo .store-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .logo-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(230, 57, 70, 0.12);
+      color: #E63946;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .store-badge-secondary {
+      background: rgba(36, 148, 142, 0.12);
+      color: #24948E;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .top-search input {
+      border: 1.5px solid #F0EBE0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-family: 'Cairo', sans-serif;
+      background: #FAF8F3;
+      color: #1A1A2E;
+      width: 220px;
+      transition: all 0.2s;
+      direction: rtl;
+    }
+    .top-search input:focus {
+      outline: none;
+      border-color: #E63946;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(230,57,70,0.08);
+    }
+    #top-search-clear {
+      position: absolute;
+      left: 10px;
+      background: none;
+      border: none;
+      color: #9CA3AF;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px;
+    }
+    .search-btn {
+      background: none;
+      border: 1.5px solid #F0EBE0;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #6B7280;
+      transition: all 0.2s;
+    }
+    .search-btn:hover { border-color: #E63946; color: #E63946; }
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #E63946;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 18px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .cart-btn:hover { background: #c62e3a; transform: translateY(-1px); }
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      background: #F4A261;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1A1A2E 0%, #2D1654 50%, #E63946 120%);
+    }
+    .hero-banner {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .hero-banner.visible { opacity: 1; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,26,46,0.88) 0%, rgba(26,26,46,0.65) 50%, rgba(230,57,70,0.3) 100%);
+    }
+    .hero-shapes { display: none; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244,162,97,0.2);
+      border: 1px solid rgba(244,162,97,0.4);
+      color: #F4A261;
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      margin: 0 0 16px;
+      letter-spacing: -1px;
+    }
+    .hero-content h1 em {
+      font-style: normal;
+      color: #E63946;
+      background: linear-gradient(135deg, #E63946, #F4A261);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-content p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.8);
+      margin: 0 0 32px;
+      line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #E63946;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 6px 24px rgba(230,57,70,0.4);
+    }
+    .hero-cta:hover {
+      background: #c62e3a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(230,57,70,0.5);
+    }
+    .hero-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      backdrop-filter: blur(6px);
+    }
+    .hero-cta-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Hero trust strip */
+    .hero-trust {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .hero-trust-item svg { flex-shrink: 0; }
+
+    /* ---- PROMO BANNER ---- */
+    #site-promo {
+      background: linear-gradient(135deg, #E63946, #F4A261) !important;
+    }
+
+    /* ---- TRUST STRIP ---- */
+    .trust-strip {
+      background: #1A1A2E;
+      padding: 16px 24px;
+    }
+    .trust-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .trust-item-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(230,57,70,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E63946;
+      flex-shrink: 0;
+    }
+    .trust-item-text strong {
+      display: block;
+      color: #fff;
+      font-size: 0.88rem;
+    }
+
+    /* ---- SECTION TITLES ---- */
+    .section { padding: 40px 24px; max-width: 1280px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1A1A2E;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-subtitle {
+      color: #6B7280;
+      font-size: 0.95rem;
+      margin: 0 0 24px;
+    }
+
+    /* ---- CATEGORIES ---- */
+    .categories-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .categories-scroll::-webkit-scrollbar { display: none; }
+    .category-chip {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #F0EBE0;
+      background: #fff;
+      transition: all 0.2s;
+      min-width: 90px;
+    }
+    .category-chip:hover {
+      border-color: #E63946;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(230,57,70,0.12);
+    }
+    .category-chip.active {
+      border-color: #E63946;
+      background: #FFF0F1;
+    }
+    .category-chip-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .category-chip-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .category-chip-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1A1A2E;
+      text-align: center;
+    }
+    .category-chip.active .category-chip-name { color: #E63946; }
+
+    /* ---- FEATURES SECTION ---- */
+    .features-section {
+      background: linear-gradient(135deg, #1A1A2E, #2D1654);
+      padding: 50px 24px;
+    }
+    .features-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+    .feature-item { color: #fff; }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(230,57,70,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      color: #F4A261;
+    }
+    .feature-item h3 { font-size: 1rem; font-weight: 800; color: #fff; margin: 0 0 6px; }
+    .feature-item p { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin: 0; line-height: 1.6; }
+
+    /* ---- PRODUCTS GRID ---- */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #F0EBE0;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.25s;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(230,57,70,0.12);
+      border-color: #E63946;
+    }
+    .product-art { position: relative; }
+    .product-img {
+      width: 100%;
+      height: 190px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-emoji { font-size: 4rem; }
+    .product-fallback-icon { width: 48px; height: 48px; opacity: 0.35; }
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .badge-new { background: #22C55E; color: #fff; }
+    .badge-sale { background: #E63946; color: #fff; }
+    .badge-exclusive { background: #F4A261; color: #fff; }
+    .product-name-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(26,26,46,0.7), transparent);
+      color: #fff;
+      padding: 20px 12px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: none;
+    }
+    .product-info { padding: 14px 14px 16px; }
+    .product-name { font-size: 0.95rem; font-weight: 800; color: #1A1A2E; margin-bottom: 4px; }
+    .product-cat { font-size: 0.75rem; color: #9CA3AF; font-weight: 600; margin-bottom: 10px; }
+    .product-price { font-size: 1.1rem; font-weight: 900; color: #E63946; margin-bottom: 12px; }
+    .product-price .currency { font-size: 0.8rem; font-weight: 700; }
+    .add-to-cart-btn {
+      width: 100%;
+      background: #E63946;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.875rem;
+      font-weight: 800;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .add-to-cart-btn:hover { background: #c62e3a; }
+    .add-to-cart-btn.added { background: #22C55E; }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      background: #1A1A2E;
+      color: rgba(255,255,255,0.75);
+      margin-top: 40px;
+    }
+    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 48px 24px 24px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-col p, .footer-col a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #F4A261; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ---- CART SIDEBAR ---- */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 300;
+      backdrop-filter: blur(4px);
+    }
+    .cart-overlay.open { display: block; }
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      left: -420px;
+      width: 380px;
+      max-width: 100vw;
+      height: 100%;
+      background: #fff;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      transition: left 0.35s cubic-bezier(0.25,1,0.5,1);
+      box-shadow: -4px 0 30px rgba(0,0,0,0.12);
+    }
+    .cart-sidebar.open { left: 0; }
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      border-bottom: 1px solid #F0EBE0;
+    }
+    .cart-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #1A1A2E;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .close-cart {
+      background: #F3F4F6;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #6B7280;
+      transition: all 0.2s;
+    }
+    .close-cart:hover { background: #E63946; color: #fff; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #9CA3AF;
+    }
+    .cart-empty-icon { width: 60px; height: 60px; opacity: 0.3; margin: 0 auto 16px; }
+    .cart-empty h3 { font-size: 1.1rem; color: #6B7280; margin: 0 0 8px; }
+    .cart-empty p { font-size: 0.875rem; margin: 0 0 20px; }
+    .cart-empty-cta {
+      background: #E63946;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+    .cart-footer { padding: 16px; border-top: 1px solid #F0EBE0; }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1A1A2E;
+    }
+    .total-price { color: #E63946; font-size: 1.2rem; font-weight: 900; }
+    .cart-action-buttons { display: flex; flex-direction: column; gap: 8px; }
+    .checkout-btn {
+      background: #E63946;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .checkout-btn:hover:not(:disabled) { background: #c62e3a; }
+    .checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cart-continue-btn {
+      background: #F9F5F0;
+      color: #6B7280;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .cart-continue-btn:hover { background: #F0EBE0; }
+
+    /* ---- WHATSAPP FLOAT ---- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+      z-index: 200;
+      transition: all 0.25s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(37,211,102,0.5); }
+
+    /* ---- TOAST ---- */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1A1A2E;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---- SKELETON ---- */
+    .skeleton { background: linear-gradient(90deg, #f0ebe0 25%, #faf8f3 50%, #f0ebe0 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skeleton-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #F0EBE0; }
+    .skeleton-img { height: 190px; }
+    .skeleton-body { padding: 14px; }
+    .skeleton-title { height: 14px; border-radius: 6px; margin-bottom: 8px; }
+    .skeleton-text { height: 12px; border-radius: 6px; width: 60%; margin-bottom: 12px; }
+    .skeleton-btn { height: 36px; border-radius: 10px; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .hero { min-height: 420px; }
+      .hero-content { padding: 40px 20px; }
+      .top-search input { width: 140px; }
+      .hero-trust { gap: 16px; }
+      .trust-strip-inner { gap: 16px; }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+      .product-img { height: 150px; }
+      .section { padding: 28px 16px; }
+    }
+    @media (max-width: 480px) {
+      .top-search { display: none; }
+      .search-btn { display: none; }
+    }
+
+    /* ---- PROMO / QUICK LINK MODALS ---- */
+    #promo-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .promo-modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+      text-align: center;
+    }
+    .promo-modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #F3F4F6;
+      border: none;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      color: #6B7280;
+      font-size: 14px;
+    }
+    .promo-modal-body h2 { font-size: 1.4rem; font-weight: 900; color: #1A1A2E; margin: 0 0 12px; }
+    .promo-modal-value { font-size: 2.5rem; font-weight: 900; color: #E63946; margin: 16px 0; }
+    .promo-cta, #promo-modal-cta {
+      background: #E63946;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      width: 100%;
+    }
+    #quick-link-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+    }
+    #quick-link-modal-overlay[style*="flex"],
+    #quick-link-modal-overlay.open { display: flex !important; }
+    .quick-link-modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 500px;
+      width: 92%;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .quick-link-modal .close-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #F3F4F6;
+      border: none;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      color: #6B7280;
+      font-size: 14px;
+    }
+    .quick-link-modal h2 { font-size: 1.3rem; font-weight: 900; color: #1A1A2E; margin: 0 0 12px; }
+
+    /* Checkout overrides */
+    .checkout-page { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
+    .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: start; }
+    @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr; } }
+    .checkout-panel { background: #fff; border-radius: 16px; border: 1px solid #F0EBE0; padding: 28px; }
+    .back-link { background: none; border: none; display: flex; align-items: center; gap: 6px; color: #6B7280; font-size: 0.875rem; font-weight: 600; font-family: 'Cairo',sans-serif; cursor: pointer; margin-bottom: 20px; padding: 0; }
+    .back-link:hover { color: #E63946; }
+    .checkout-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+    .checkout-header h1 { font-size: 1.5rem; font-weight: 900; color: #1A1A2E; margin: 0 0 6px; }
+    .checkout-intro { color: #6B7280; font-size: 0.875rem; margin: 0; }
+    .checkout-badge { background: #F0FDF4; color: #22C55E; border: 1px solid #86EFAC; border-radius: 8px; padding: 6px 14px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .checkout-progress { display: flex; align-items: center; gap: 4px; margin-bottom: 28px; font-size: 0.8rem; font-weight: 600; }
+    .progress-step { display: flex; align-items: center; gap: 4px; color: #9CA3AF; }
+    .progress-step.active { color: #E63946; }
+    .progress-step.completed { color: #22C55E; }
+    .progress-separator { color: #D1D5DB; }
+    .form-section h3 { font-size: 1rem; font-weight: 800; color: #1A1A2E; margin: 0 0 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { position: relative; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-family: 'Cairo', sans-serif;
+      color: #1A1A2E;
+      background: #FAFAFA;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+      direction: rtl;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #E63946;
+      background: #fff;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-top: 6px;
+    }
+    .error-msg { font-size: 0.78rem; color: #E63946; min-height: 16px; margin-top: 2px; }
+    .payment-options { display: flex; flex-direction: column; gap: 10px; }
+    .payment-option { display: flex; align-items: center; gap: 12px; border: 1.5px solid #E5E7EB; border-radius: 12px; padding: 14px; cursor: pointer; transition: all 0.2s; }
+    .payment-option.active { border-color: #E63946; background: #FFF0F1; }
+    .payment-option input[type="radio"] { accent-color: #E63946; }
+    .payment-option-content { flex: 1; }
+    .payment-title { font-weight: 700; font-size: 0.9rem; color: #1A1A2E; }
+    .payment-desc { font-size: 0.78rem; color: #6B7280; }
+    .payment-icon { color: #E63946; }
+    .order-summary { background: #fff; border-radius: 16px; border: 1px solid #F0EBE0; padding: 24px; position: sticky; top: 90px; }
+    .summary-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .summary-title { font-size: 1rem; font-weight: 800; color: #1A1A2E; }
+    .summary-subtitle { font-size: 0.78rem; color: #9CA3AF; margin-top: 2px; }
+    .summary-badge { background: #FFF0F1; color: #E63946; border-radius: 8px; padding: 4px 12px; font-size: 0.78rem; font-weight: 700; }
+    .summary-items { margin-bottom: 16px; }
+    .summary-divider { height: 1px; background: #F0EBE0; margin-bottom: 12px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: #6B7280; margin-bottom: 8px; }
+    .summary-total { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 900; color: #1A1A2E; border-top: 1px solid #F0EBE0; padding-top: 12px; margin: 12px 0 16px; }
+    .desktop-place-order { width: 100%; background: #E63946; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 1rem; font-weight: 800; font-family: 'Cairo',sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+    .desktop-place-order:hover { background: #c62e3a; }
+    .trust-badges { display: flex; justify-content: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+    .trust-badge { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; color: #9CA3AF; }
+    .coupon-card { background: #FAFAFA; border: 1px solid #F0EBE0; border-radius: 12px; padding: 14px; margin-top: 20px; }
+    .coupon-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .coupon-apply-btn, #apply-coupon-btn { background: #E63946; color: #fff; border: none; border-radius: 10px; padding: 0 20px; font-weight: 800; font-family: 'Cairo',sans-serif; cursor: pointer; height: 42px; }
+    .order-notes-section { margin-top: 20px; }
+    .notes-header { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; color: #1A1A2E; margin-bottom: 10px; }
+    .privacy-section { margin-top: 16px; }
+    .privacy-checkbox { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #6B7280; cursor: pointer; }
+    .privacy-checkbox a { color: #E63946; }
+    .mobile-checkout-footer { display: none; }
+    @media (max-width: 768px) {
+      .mobile-checkout-footer { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,253,248,0.97); backdrop-filter: blur(10px); border-top: 1px solid #F0EBE0; padding: 14px 20px; z-index: 100; }
+      .mobile-footer-inner { display: flex; justify-content: space-between; align-items: center; }
+      .mobile-footer-label { font-size: 0.72rem; color: #9CA3AF; font-weight: 600; }
+      .mobile-footer-value { font-size: 1.1rem; font-weight: 900; color: #1A1A2E; }
+      .mobile-place-order { background: #E63946; color: #fff; border: none; border-radius: 12px; padding: 12px 24px; font-size: 0.95rem; font-weight: 800; font-family: 'Cairo',sans-serif; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    }
+
+    /* Confirmation page */
+    .confirmation-page { max-width: 600px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+    .confirm-icon { display: flex; justify-content: center; align-items: center; color: #22C55E; margin-bottom: 20px; }
+    .order-number-box { background: #FFF0F1; border: 1px dashed #E63946; border-radius: 12px; padding: 16px 24px; margin: 20px auto; display: inline-block; }
+    .order-number-box .label { font-size: 0.8rem; color: #6B7280; margin: 0 0 4px; }
+    .order-number-box .number { font-size: 1.5rem; font-weight: 900; color: #E63946; margin: 0; }
+    .back-home-btn { background: #E63946; color: #fff; border: none; border-radius: 12px; padding: 12px 32px; font-size: 1rem; font-weight: 800; font-family: 'Cairo',sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; }
+    .back-home-btn:hover { background: #c62e3a; }
+    
+    /* Page visibility */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* btn-active-scale for products */
+    .btn-active-scale:active { transform: scale(0.96); }
+  </style>
 </head>
 <body>
 
 <!-- ===== HEADER ===== -->
 <header class="header">
   <div class="header-inner">
-    <div class="logo" style="display:flex;align-items:center;gap:6px">
-      <i data-lucide="gem" style="width:24px;height:24px;color:var(--primary)"></i>
-      <div>
-        <span id="store-name">متجرك</span>
-        <span>متجر التجميل والعناية</span>
+    <div class="logo">
+      <img src="/images/branding/foodexpress-logo.png" alt="Food Express" class="store-logo-img" id="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" />
+      <div id="logo-fallback" class="fallback-brand" style="display:none;">
+        <span>Food Express</span>
+        <span>فود إكسبريس</span>
+      </div>
+      <div class="store-details">
+        <span id="store-name">Food Express</span>
+        <span class="subtitle">وجبات طازجة توصل لبابك</span>
+        <div class="logo-badges">
+          <span class="store-badge">مطعم توصيل</span>
+          <span class="store-badge store-badge-secondary">طلب طعام أونلاين</span>
+        </div>
       </div>
     </div>
     <div class="header-actions">
-      <div class="top-search" style="display:flex;align-items:center;margin-left:12px">
-        <input type="search" id="top-search-input" placeholder="ابحث عن منتج، مثال: مرطب" aria-label="بحث عن منتجات" />
+      <div class="top-search" style="display:flex;align-items:center;">
+        <input type="search" id="top-search-input" placeholder="ابحث: برجر، بيتزا، شاورما..." aria-label="ابحث عن وجبة" />
         <button id="top-search-clear" aria-label="مسح البحث" style="display:none">✕</button>
       </div>
       <button type="button" id="top-search-button" class="search-btn" title="بحث" aria-label="بحث"><i data-lucide="search" style="width:18px;height:18px"></i></button>
@@ -40,66 +1005,101 @@
 </header>
 
 <!-- ===== CART SIDEBAR ===== -->
-<div class="cart-overlay" id="cart-overlay"></div>
-<aside class="cart-sidebar" id="cart-sidebar" role="dialog" aria-label="سلة التسوق">
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar" role="dialog" aria-label="سلة الطلبات">
   <div class="cart-header">
-    <h2><i data-lucide="shopping-cart" style="width:22px;height:22px;vertical-align:middle;margin-left:6px"></i>سلة التسوق</h2>
+    <h2><i data-lucide="shopping-cart" style="width:20px;height:20px;vertical-align:middle;margin-left:6px"></i>سلة الطلبات</h2>
     <button class="close-cart" onclick="closeCart()" aria-label="إغلاق">✕</button>
   </div>
   <div class="cart-items" id="cart-items-container">
     <div class="cart-empty">
-      <i data-lucide="shopping-bag" class="cart-empty-icon"></i>
+      <i data-lucide="utensils" class="cart-empty-icon"></i>
       <h3>سلتك فارغة</h3>
-      <p>اكتشفي تشكيلتنا الفاخرة وابدئي التسوق</p>
-      <button class="cart-empty-cta" onclick="closeCart()">تسوقي الآن</button>
+      <p>أضف وجبتك المفضلة وابدأ الطلب</p>
+      <button class="cart-empty-cta" onclick="closeCart()">تصفح القائمة</button>
     </div>
   </div>
   <div class="cart-footer">
     <div class="cart-total">
       <span>المجموع</span>
-      <span class="total-price" id="cart-total-price">0 ر.س</span>
+      <span class="total-price" id="cart-total-price">0 ₪</span>
     </div>
     <div class="cart-action-buttons">
       <button class="checkout-btn" id="checkout-btn" onclick="goToCheckout()" disabled>
         <i data-lucide="check-circle" style="width:18px;height:18px"></i> متابعة الدفع
       </button>
       <button class="cart-continue-btn" onclick="closeCart()">
-        <i data-lucide="arrow-left" style="width:16px;height:16px;margin-left:4px"></i> متابعة التسوق
+        <i data-lucide="arrow-right" style="width:16px;height:16px;margin-left:4px"></i> متابعة التصفح
       </button>
     </div>
   </div>
 </aside>
 
-
 <!-- ==================== PAGE: HOME ==================== -->
 <main id="page-home" class="page active">
 
+  <!-- PROMO BANNER (dynamic) -->
+  <div id="site-promo" data-promo style="display:none;position:relative;color:#fff;text-align:center;padding:12px 20px;font-size:0.95rem;font-weight:600;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <i data-lucide="zap" style="width:18px;height:18px"></i>
+      <span id="site-promo-text">خصم 20% على طلبك الأول – كود: WELCOME10</span>
+    </div>
+    <button id="site-promo-close" aria-label="اغلاق العرض" style="position:absolute;left:12px;top:8px;background:transparent;border:none;color:rgba(255,255,255,0.9);font-size:16px;cursor:pointer">✕</button>
+  </div>
+
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-shapes">
-      <div class="shape"></div>
-      <div class="shape"></div>
-      <div class="shape"></div>
-    </div>
     <div class="hero-banner" id="hero-banner" aria-hidden="true"></div>
+    <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-badge" style="display:inline-flex;align-items:center;gap:6px"><i data-lucide="sparkles" style="width:14px;height:14px"></i> وصل جديد هذا الأسبوع</div>
-      <h1>جمالك يستحق<br/><em>الأفضل دائماً</em></h1>
-      <p>اكتشفي تشكيلتنا الفاخرة من مستحضرات العناية<br/>بالبشرة والمكياج والعطور الراقية</p>
-      <a href="#products" class="hero-cta" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px"
-         onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'});return false;">
-        تسوقي الآن <i data-lucide="shopping-bag" style="width:18px;height:18px"></i>
-      </a>
+      <div class="hero-badge"><i data-lucide="flame" style="width:14px;height:14px"></i> وجبات طازجة يومياً</div>
+      <h1>اطلب وجبتك المفضلة<br/><em>فود إكسبريس</em></h1>
+      <p>برجر، بيتزا، مشويات وأكثر — طازج وساخن<br/>يصل لباب منزلك بأسرع وقت.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'});return false;">
+          اطلب الآن <i data-lucide="arrow-left" style="width:18px;height:18px"></i>
+        </a>
+        <a href="#categories" class="hero-cta-secondary" onclick="document.getElementById('categories-container').scrollIntoView({behavior:'smooth'});return false;">
+          تصفح القائمة <i data-lucide="utensils" style="width:18px;height:18px"></i>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <i data-lucide="clock" style="width:16px;height:16px;color:#F4A261"></i>
+          توصيل خلال 30-45 دقيقة
+        </div>
+        <div class="hero-trust-item">
+          <i data-lucide="shield-check" style="width:16px;height:16px;color:#22C55E"></i>
+          طعام طازج مضمون
+        </div>
+        <div class="hero-trust-item">
+          <i data-lucide="banknote" style="width:16px;height:16px;color:#F4A261"></i>
+          الدفع عند الاستلام
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PROMO BANNER (dynamic) -->
-  <div id="site-promo" data-promo style="display:none;position:relative;background:linear-gradient(135deg,var(--secondary),#C2185B);color:#fff;text-align:center;padding:12px 20px;font-size:0.95rem;font-weight:600;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:12px">
-    <div style="display:flex;align-items:center;gap:8px">
-      <i data-lucide="party-popper" style="width:18px;height:18px"></i>
-      <span id="site-promo-text">عرض خاص</span>
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <div class="trust-item">
+        <div class="trust-item-icon"><i data-lucide="flame" style="width:18px;height:18px"></i></div>
+        <div class="trust-item-text"><strong>وجبات طازجة</strong>مكونات يومية طازجة</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon"><i data-lucide="clock" style="width:18px;height:18px"></i></div>
+        <div class="trust-item-text"><strong>توصيل سريع</strong>30-45 دقيقة لبابك</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon" style="background:rgba(34,197,94,0.2);color:#22C55E;"><i data-lucide="banknote" style="width:18px;height:18px"></i></div>
+        <div class="trust-item-text"><strong>دفع آمن</strong>نقد أو بطاقة</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon" style="background:rgba(244,162,97,0.2);color:#F4A261;"><i data-lucide="headphones" style="width:18px;height:18px"></i></div>
+        <div class="trust-item-text"><strong>دعم واتساب</strong>على مدار الساعة</div>
+      </div>
     </div>
-    <button id="site-promo-close" aria-label="اغلاق العرض" style="position:absolute;left:12px;top:8px;background:transparent;border:none;color:rgba(255,255,255,0.9);font-size:16px;cursor:pointer">✕</button>
   </div>
 
   <!-- PROMO MODAL (full-screen) -->
@@ -108,9 +1108,9 @@
       <button class="promo-modal-close" id="promo-modal-close" aria-label="اغلاق">✕</button>
       <div class="promo-modal-body">
         <h2 id="promo-modal-title">عرض خاص</h2>
-        <p id="promo-modal-message">تفاصيل العرض ستظهر هنا. خصم لفترة محدودة!</p>
+        <p id="promo-modal-message">تفاصيل العرض ستظهر هنا.</p>
         <div class="promo-modal-value" id="promo-modal-value"></div>
-        <div style="margin-top:18px"><button class="promo-cta" id="promo-modal-cta">تسوق الآن</button></div>
+        <div style="margin-top:18px"><button class="promo-cta" id="promo-modal-cta">اطلب الآن</button></div>
       </div>
     </div>
   </div>
@@ -120,28 +1120,26 @@
     <div class="quick-link-modal">
       <button class="close-btn" onclick="closeQuickLinkModal()" aria-label="إغلاق">✕</button>
       <h2 id="quick-link-modal-title">عنوان</h2>
-      <div id="quick-link-modal-body" style="margin-top:18px;line-height:1.8;color:var(--text);"></div>
+      <div id="quick-link-modal-body" style="margin-top:18px;line-height:1.8;color:var(--text)"></div>
     </div>
   </div>
 
   <!-- CATEGORIES -->
-  <section class="section" style="padding-bottom:16px">
-    <h2 class="section-title"><i data-lucide="folder-heart" style="width:24px;height:24px;color:var(--primary);vertical-align:middle;margin-left:8px"></i>تسوق حسب الفئة</h2>
-    <p class="section-subtitle">اختر الفئة التي تناسبك</p>
+  <section class="section" id="categories-section" style="padding-bottom:16px">
+    <h2 class="section-title"><i data-lucide="grid-3x3" style="width:22px;height:22px;color:#E63946;vertical-align:middle"></i>تصفح القائمة</h2>
+    <p class="section-subtitle">اختر الوجبة التي تشتهيها</p>
     <div class="categories-scroll" id="categories-container"></div>
   </section>
 
   <!-- FEATURES -->
-  <section class="features-section" style="background:linear-gradient(135deg,#1A1A2E,#2D1B69);padding:50px 20px;margin-top:20px">
-    <div style="max-width:1200px;margin:0 auto">
-      <div id="feature-highlights" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:center;color:#fff"></div>
-    </div>
+  <section class="features-section">
+    <div class="features-inner" id="feature-highlights"></div>
   </section>
 
   <!-- PRODUCTS -->
   <section class="section" id="products">
-    <h2 class="section-title"><i data-lucide="sparkles" style="width:24px;height:24px;color:var(--primary);vertical-align:middle;margin-left:8px"></i>منتجاتنا المميزة</h2>
-    <p class="section-subtitle">اختاري من أفضل ماركات التجميل العالمية والمحلية</p>
+    <h2 class="section-title"><i data-lucide="star" style="width:22px;height:22px;color:#E63946;vertical-align:middle"></i>الأكثر طلباً</h2>
+    <p class="section-subtitle" id="products-subtitle">وجباتنا الأشهى والأكثر طلباً من عملائنا</p>
     <div class="products-grid" id="products-container"></div>
   </section>
 
@@ -150,255 +1148,220 @@
     <div class="footer-inner">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4 data-footer-name style="display:flex;align-items:center;gap:6px"><i data-lucide="gem" style="width:18px;height:18px"></i> متجرك</h4>
-          <p data-footer-desc>وجهتك الأولى لمستحضرات التجميل والعناية الفاخرة في المملكة العربية السعودية</p>
+          <h4 data-footer-name><i data-lucide="utensils" style="width:18px;height:18px;color:#E63946"></i> Food Express</h4>
+          <p data-footer-desc>منصتك المفضلة لطلب الطعام الطازج وتوصيله لبابك بأسرع وقت.</p>
         </div>
         <div class="footer-col">
           <h4>روابط سريعة</h4>
-          <a href="javascript:void(0)" onclick="openQuickLinkModal('about');return false;">من نحن</a>
-          <a href="javascript:void(0)" onclick="openQuickLinkModal('contact');return false;">تواصل معنا</a>
-          <a href="javascript:void(0)" onclick="openQuickLinkModal('privacy');return false;">سياسة الخصوصية</a>
-          <a href="javascript:void(0)" onclick="openQuickLinkModal('terms');return false;">الشروط والأحكام</a>
+          <a href="javascript:void(0)" onclick="openQuickLinkModal('about');return false;"><i data-lucide="info" style="width:14px;height:14px"></i>من نحن</a>
+          <a href="javascript:void(0)" onclick="openQuickLinkModal('contact');return false;"><i data-lucide="phone" style="width:14px;height:14px"></i>تواصل معنا</a>
+          <a href="javascript:void(0)" onclick="openQuickLinkModal('privacy');return false;"><i data-lucide="shield" style="width:14px;height:14px"></i>سياسة الخصوصية</a>
+          <a href="javascript:void(0)" onclick="openQuickLinkModal('terms');return false;"><i data-lucide="file-text" style="width:14px;height:14px"></i>الشروط والأحكام</a>
         </div>
         <div class="footer-col">
-          <h4>تواصلي معنا</h4>
-          <p data-footer-phone style="display:flex;align-items:center;gap:6px"><i data-lucide="phone" style="width:16px;height:16px"></i> 920-000-0000</p>
-          <p data-footer-email style="display:flex;align-items:center;gap:6px"><i data-lucide="mail" style="width:16px;height:16px"></i> hello@store.com</p>
-          <p data-footer-address style="display:flex;align-items:center;gap:6px"><i data-lucide="map-pin" style="width:16px;height:16px"></i> الرياض، المملكة العربية السعودية</p>
+          <h4>تواصل معنا</h4>
+          <p data-footer-phone><i data-lucide="phone" style="width:16px;height:16px"></i>970-599-775-099</p>
+          <p data-footer-email><i data-lucide="mail" style="width:16px;height:16px"></i>support@food-express.ps</p>
+          <p data-footer-address><i data-lucide="map-pin" style="width:16px;height:16px"></i>نابلس، فلسطين</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p data-footer-copy>© 2026 متجرك · جميع الحقوق محفوظة <i data-lucide="heart" style="width:14px;height:14px;display:inline-block;vertical-align:middle;color:var(--secondary);fill:var(--secondary)"></i></p>
+        <p data-footer-copy>© 2026 Food Express · جميع الحقوق محفوظة ❤️</p>
       </div>
     </div>
   </footer>
 
 </main>
+
 <!-- ==================== PAGE: CHECKOUT ==================== -->
 <main id="page-checkout" class="page">
   <div class="checkout-page">
     <div class="checkout-grid">
       <div class="checkout-panel">
-        <button class="back-link" onclick="showPage('home')"><i data-lucide="arrow-right" style="width:16px;height:16px"></i> العودة إلى المتجر</button>
-      <div class="checkout-header">
-        <div>
-          <h1>إتمام الطلب</h1>
-          <p class="checkout-intro">أضف بياناتك الآن لتأكيد الطلب وسنقوم بتوصيل مشترياتك بأسرع وقت.</p>
+        <button class="back-link" onclick="showPage('home')"><i data-lucide="arrow-right" style="width:16px;height:16px"></i> العودة إلى القائمة</button>
+        <div class="checkout-header">
+          <div>
+            <h1>إتمام الطلب</h1>
+            <p class="checkout-intro">أدخل بياناتك لتأكيد الطلب وسنوصله إليك بأسرع وقت.</p>
+          </div>
+          <div class="checkout-badge">✔️ الدفع الآمن</div>
         </div>
-        <div class="checkout-badge">✔️ الدفع الآمن</div>
-      </div>
-
-      <div class="checkout-progress">
-        <div class="progress-step completed"><i data-lucide="shopping-cart" style="width:16px"></i> السلة</div>
-        <div class="progress-separator"><i data-lucide="chevron-left" style="width:14px"></i></div>
-        <div class="progress-step active"><i data-lucide="user" style="width:16px"></i> المعلومات</div>
-        <div class="progress-separator"><i data-lucide="chevron-left" style="width:14px"></i></div>
-        <div class="progress-step"><i data-lucide="credit-card" style="width:16px"></i> الدفع</div>
-        <div class="progress-separator"><i data-lucide="chevron-left" style="width:14px"></i></div>
-        <div class="progress-step"><i data-lucide="check-circle" style="width:16px"></i> التأكيد</div>
-      </div>
-
-      <div class="form-section">
-        <h3>معلومات التوصيل</h3>
-        <div class="form-grid">
-          <div class="form-group" id="group-name">
-            <input type="text" id="field-name" placeholder="مثال: نورة محمد العتيبي" />
-            <label for="field-name">الاسم الكامل *</label>
-            <div class="error-msg"></div>
-          </div>
-          <div class="form-group" id="group-city">
-            <input type="text" id="field-city" placeholder="مثال: رام الله" />
-            <label for="field-city">المدينة *</label>
-            <div class="error-msg"></div>
-          </div>
-          <div class="form-group" id="group-phone">
-            <input type="tel" id="field-phone" placeholder="0512345678" />
-            <label for="field-phone">رقم الجوال *</label>
-            <div class="error-msg"></div>
-          </div>
-          <div class="form-group" id="group-zone">
-            <select id="zone-select" onchange="onZoneChange()">
-              <!-- Populated by JS -->
-            </select>
-            <label for="zone-select">المنطقة *</label>
-            <div class="error-msg"></div>
-          </div>
-          <div class="form-group full-width" id="group-address">
-            <textarea id="field-address" placeholder="مثال: شارع الجامعة، عمارة 12، دور 3"></textarea>
-            <label for="field-address">العنوان (الشارع والبناية) *</label>
-            <div class="error-msg"></div>
-          </div>
-          <div class="form-group full-width">
-            <textarea id="field-notes" placeholder="أي ملاحظات خاصة بطلبك..."></textarea>
-            <label for="field-notes">ملاحظات إضافية (اختياري)</label>
-          </div>
+        <div class="checkout-progress">
+          <div class="progress-step completed"><i data-lucide="shopping-cart" style="width:16px"></i> السلة</div>
+          <div class="progress-separator"><i data-lucide="chevron-left" style="width:14px"></i></div>
+          <div class="progress-step active"><i data-lucide="user" style="width:16px"></i> المعلومات</div>
+          <div class="progress-separator"><i data-lucide="chevron-left" style="width:14px"></i></div>
+          <div class="progress-step"><i data-lucide="credit-card" style="width:16px"></i> الدفع</div>
+          <div class="progress-separator"><i data-lucide="chevron-left" style="width:14px"></i></div>
+          <div class="progress-step"><i data-lucide="check-circle" style="width:16px"></i> التأكيد</div>
         </div>
-        <div class="form-section" style="margin-top:24px;">
-          <h3>طريقة الدفع</h3>
-          <div class="payment-options">
-            <label class="payment-option active" id="payment-label-cod">
-              <input type="radio" name="payment" value="cod" checked onchange="togglePaymentForm()" />
-              <div class="custom-radio"></div>
-              <div class="payment-option-content">
-                <div class="payment-title">نقدًا عند الاستلام</div>
-                <div class="payment-desc">الدفع نقدًا عند استلام طلبك</div>
+        <div class="form-section">
+          <h3>معلومات التوصيل</h3>
+          <div class="form-grid">
+            <div class="form-group" id="group-name">
+              <input type="text" id="field-name" placeholder="مثال: أحمد محمد" />
+              <label for="field-name">الاسم الكامل *</label>
+              <div class="error-msg"></div>
+            </div>
+            <div class="form-group" id="group-city">
+              <input type="text" id="field-city" placeholder="مثال: نابلس" />
+              <label for="field-city">المدينة *</label>
+              <div class="error-msg"></div>
+            </div>
+            <div class="form-group" id="group-phone">
+              <input type="tel" id="field-phone" placeholder="0599xxxxxxx" />
+              <label for="field-phone">رقم الجوال *</label>
+              <div class="error-msg"></div>
+            </div>
+            <div class="form-group" id="group-zone">
+              <select id="zone-select" onchange="onZoneChange()">
+                <!-- Populated by JS -->
+              </select>
+              <label for="zone-select">المنطقة *</label>
+              <div class="error-msg"></div>
+            </div>
+            <div class="form-group full-width" id="group-address">
+              <textarea id="field-address" placeholder="مثال: شارع الجامعة، بجانب المسجد، عمارة رقم 5"></textarea>
+              <label for="field-address">العنوان (الشارع والبناية) *</label>
+              <div class="error-msg"></div>
+            </div>
+          </div>
+          <div class="form-section" style="margin-top:24px">
+            <h3>طريقة الدفع</h3>
+            <div class="payment-options">
+              <label class="payment-option active" id="payment-label-cod">
+                <input type="radio" name="payment" value="cod" checked onchange="togglePaymentForm()" />
+                <div class="custom-radio"></div>
+                <div class="payment-option-content">
+                  <div class="payment-title">نقدًا عند الاستلام</div>
+                  <div class="payment-desc">ادفع نقدًا عند وصول الطلب</div>
+                </div>
+                <div class="payment-icon"><i data-lucide="banknote" style="width:24px"></i></div>
+              </label>
+              <label class="payment-option" id="payment-label-visa" style="display:none">
+                <input type="radio" name="payment" value="visa" onchange="togglePaymentForm()" />
+                <div class="custom-radio"></div>
+                <div class="payment-option-content">
+                  <div class="payment-title">بطاقة ائتمانية (فيزا / ماستركارد)</div>
+                  <div class="payment-desc">دفع إلكتروني آمن</div>
+                </div>
+                <div class="payment-icon"><i data-lucide="credit-card" style="width:24px"></i></div>
+              </label>
+            </div>
+            <div id="visa-form" style="display:none;margin-top:20px;background:#FAFAFA;padding:20px;border-radius:16px;border:1px solid #F0EBE0">
+              <h4 style="margin-bottom:16px;font-size:1rem;color:#1A1A2E;display:flex;align-items:center;gap:8px"><i data-lucide="lock" style="width:16px;height:16px"></i>بيانات البطاقة</h4>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <input type="text" id="visa-name" placeholder="الاسم على البطاقة" />
+                  <label for="visa-name">اسم صاحب البطاقة</label>
+                </div>
+                <div class="form-group full-width">
+                  <input type="text" id="visa-card" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumber(this)" style="direction:ltr;text-align:right" />
+                  <label for="visa-card">رقم البطاقة</label>
+                </div>
+                <div class="form-group">
+                  <input type="text" id="visa-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" style="direction:ltr;text-align:right" />
+                  <label for="visa-expiry">تاريخ الانتهاء</label>
+                </div>
+                <div class="form-group">
+                  <input type="password" id="visa-cvv" placeholder="123" maxlength="4" style="direction:ltr;text-align:right" />
+                  <label for="visa-cvv">رمز الأمان (CVV)</label>
+                </div>
               </div>
-              <div class="payment-icon"><i data-lucide="banknote" style="width:24px"></i></div>
+            </div>
+          </div>
+          <div class="coupon-card">
+            <div class="coupon-header" onclick="toggleCouponField()">
+              <div style="display:flex;align-items:center;gap:8px">
+                <i data-lucide="tag" style="width:20px;height:20px;color:#1A1A2E"></i>
+                <span style="font-weight:700;color:#1A1A2E">هل لديك كود خصم؟</span>
+              </div>
+              <i data-lucide="chevron-down" id="coupon-chevron" style="width:20px;height:20px;transition:transform 0.3s"></i>
+            </div>
+            <div id="coupon-area-wrapper" style="display:none;margin-top:14px">
+              <div style="display:flex;gap:10px">
+                <input type="text" id="coupon-input" placeholder="أدخل كود الخصم..." style="flex:1;padding:11px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:0.9rem;font-family:'Cairo',sans-serif;direction:rtl;color:#1A1A2E" />
+                <button class="coupon-apply-btn" onclick="applyCoupon()">تطبيق</button>
+              </div>
+              <div id="coupon-message" style="margin-top:8px;font-size:0.85rem;display:none;font-weight:600"></div>
+            </div>
+          </div>
+          <div class="order-notes-section">
+            <div class="notes-header"><i data-lucide="clipboard-list" style="width:20px;height:20px"></i><span>ملاحظات الطلب (اختياري)</span></div>
+            <textarea id="order-notes" placeholder="مثال: لا تضع بصل، الطابق الثالث..." style="width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:0.9rem;font-family:'Cairo',sans-serif;min-height:80px;direction:rtl;resize:vertical;color:#1A1A2E;box-sizing:border-box"></textarea>
+          </div>
+          <div class="privacy-section">
+            <label class="privacy-checkbox">
+              <input type="checkbox" id="privacy-accept" />
+              <span>أوافق على <a href="javascript:openQuickLinkModal('privacy')">سياسة الخصوصية</a> و<a href="javascript:openQuickLinkModal('terms')">الشروط والأحكام</a></span>
             </label>
-            <label class="payment-option" id="payment-label-visa" style="display:none">
-              <input type="radio" name="payment" value="visa" onchange="togglePaymentForm()" />
-              <div class="custom-radio"></div>
-              <div class="payment-option-content">
-                <div class="payment-title">بطاقة ائتمانية (فيزا / ماستركارد)</div>
-                <div class="payment-desc">دفع إلكتروني آمن وموثوق</div>
-              </div>
-              <div class="payment-icon">
-                <i data-lucide="credit-card" style="width:24px"></i>
-              </div>
-            </label>
-          </div>
-          
-          <div id="visa-form" style="display:none; margin-top:20px; background:rgba(0,0,0,0.02); padding:20px; border-radius:16px; border:1px solid rgba(0,0,0,0.06)">
-            <h4 style="margin-bottom:16px; font-size:1rem; color:var(--text); display:flex; align-items:center; gap:8px"><i data-lucide="lock" style="width:16px; height:16px"></i> بيانات البطاقة</h4>
-            <div class="form-grid">
-              <div class="form-group full-width">
-                <input type="text" id="visa-name" placeholder="الاسم كما هو مطبوع على البطاقة" />
-                <label for="visa-name">اسم صاحب البطاقة</label>
-              </div>
-              <div class="form-group full-width">
-                <input type="text" id="visa-card" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumber(this)" style="direction:ltr; text-align:right" />
-                <label for="visa-card">رقم البطاقة</label>
-              </div>
-              <div class="form-group">
-                <input type="text" id="visa-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" style="direction:ltr; text-align:right" />
-                <label for="visa-expiry">تاريخ الانتهاء</label>
-              </div>
-              <div class="form-group">
-                <input type="password" id="visa-cvv" placeholder="123" maxlength="4" style="direction:ltr; text-align:right" />
-                <label for="visa-cvv">رمز الأمان (CVV)</label>
-              </div>
-            </div>
           </div>
         </div>
-
-        <!-- Coupon Section -->
-        <div class="coupon-card" style="background:rgba(0,0,0,0.02); padding:16px; border-radius:16px; border:1px solid rgba(0,0,0,0.06); margin-top:24px;">
-          <div class="coupon-header" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleCouponField()">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <i data-lucide="gift" style="width:20px;height:20px; color:var(--text)"></i>
-              <span style="font-weight:700; color:var(--text)">هل لديك كود خصم؟</span>
-            </div>
-            <i data-lucide="chevron-down" id="coupon-chevron" style="width:20px;height:20px; transition:transform 0.3s"></i>
+      </div>
+      <aside class="order-summary">
+        <div class="summary-top">
+          <div>
+            <div class="summary-title">ملخص الطلب</div>
+            <div class="summary-subtitle">راجع تفاصيل طلبك</div>
           </div>
-          <div id="coupon-area-wrapper" style="display:none; margin-top:16px;">
-            <div style="display:flex;gap:10px;">
-              <input type="text" id="coupon-input" placeholder="أدخل رمز الخصم..." style="flex:1;padding:12px 16px;border:1px solid rgba(15,23,42,0.12);border-radius:12px;font-size:0.95rem;direction:rtl"/>
-              <button class="coupon-apply-btn" onclick="applyCoupon()" style="padding:0 24px; border-radius:12px; background:var(--text); color:#fff; font-weight:800; border:none; cursor:pointer;">تطبيق</button>
-            </div>
-            <div id="coupon-message" style="margin-top:10px;font-size:0.85rem;display:none; font-weight:600;"></div>
+          <div class="summary-badge" id="summary-count">0 وجبة</div>
+        </div>
+        <div id="order-summary-items" class="summary-items"></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span>المجموع الفرعي</span><span id="summary-subtotal">0 ₪</span></div>
+        <div class="summary-row"><span>رسوم التوصيل</span><span id="summary-shipping">حدد المنطقة</span></div>
+        <div class="summary-row" id="discount-row" style="display:none"><span>الخصم</span><span id="summary-discount" style="color:#22C55E;font-weight:700">0 ₪</span></div>
+        <div class="summary-total"><span>الإجمالي</span><span id="summary-total">0 ₪</span></div>
+        <button class="desktop-place-order" onclick="placeOrder()"><i data-lucide="check-circle" style="width:20px;height:20px"></i>تأكيد الطلب</button>
+        <div class="trust-badges">
+          <div class="trust-badge"><i data-lucide="shield-check" style="width:16px"></i>دفع آمن</div>
+          <div class="trust-badge"><i data-lucide="truck" style="width:16px"></i>توصيل سريع</div>
+          <div class="trust-badge"><i data-lucide="star" style="width:16px"></i>جودة مضمونة</div>
+        </div>
+      </aside>
+      <!-- Mobile Sticky Footer -->
+      <div class="mobile-checkout-footer">
+        <div class="mobile-footer-inner">
+          <div>
+            <div class="mobile-footer-label">الإجمالي</div>
+            <div class="mobile-footer-value" id="mobile-summary-total">0 ₪</div>
           </div>
+          <button class="mobile-place-order" onclick="placeOrder()"><i data-lucide="check-circle" style="width:18px;height:18px"></i>تأكيد الطلب</button>
         </div>
-
-        <!-- Order Notes Section -->
-        <div class="order-notes-section">
-          <div class="notes-header">
-            <i data-lucide="clipboard-list" style="width:20px;height:20px"></i>
-            <span>ملاحظات الطلب (اختياري)</span>
-          </div>
-          <textarea id="order-notes" placeholder="مثال: تسليم بعد الساعة 3 مساءً..." style="width:100%;padding:14px 16px;border:1px solid rgba(15,23,42,0.12);border-radius:12px;font-size:0.95rem;min-height:80px;direction:rtl;resize:vertical"></textarea>
-        </div>
-
-        <!-- Privacy Policy Checkbox -->
-        <div class="privacy-section">
-          <label class="privacy-checkbox">
-            <input type="checkbox" id="privacy-accept" />
-            <span>أوافق على <a href="javascript:openQuickLinkModal('privacy')">سياسة الخصوصية</a> و<a href="javascript:openQuickLinkModal('terms')">الشروط والأحكام</a> للطلب</span>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <aside class="order-summary">
-      <div class="summary-top">
-        <div>
-          <div class="summary-title">ملخص الطلب</div>
-          <div class="summary-subtitle">راجع تفاصيل الفاتورة قبل التأكيد</div>
-        </div>
-        <div class="summary-badge" id="summary-count">0 منتج</div>
-      </div>
-      <div id="order-summary-items" class="summary-items"></div>
-      <div class="summary-divider"></div>
-      <div class="summary-row">
-        <span>المجموع الفرعي</span>
-        <span id="summary-subtotal">0 ر.س</span>
-      </div>
-      <div class="summary-row">
-        <span>رسوم التوصيل</span>
-        <span id="summary-shipping">حدد المنطقة</span>
-      </div>
-      <div class="summary-row" id="discount-row" style="display:none">
-        <span>الخصم</span>
-        <span id="summary-discount" style="color:#22c55e;font-weight:700">0 ر.س</span>
-      </div>
-      <div class="summary-total">
-        <span>الإجمالي</span>
-        <span id="summary-total">0 ر.س</span>
-      </div>
-      <button class="desktop-place-order" onclick="placeOrder()">
-        <i data-lucide="check-circle" style="width:20px;height:20px"></i> تأكيد الطلب
-      </button>
-      <div class="trust-badges">
-        <div class="trust-badge"><i data-lucide="shield-check" style="width:16px"></i> دفع آمن</div>
-        <div class="trust-badge"><i data-lucide="truck" style="width:16px"></i> توصيل سريع</div>
-        <div class="trust-badge"><i data-lucide="award" style="width:16px"></i> أصلي 100%</div>
-        <div class="trust-badge"><i data-lucide="lock" style="width:16px"></i> خصوصية</div>
-      </div>
-    </aside>
-    <!-- Mobile Sticky Footer -->
-    <div class="mobile-checkout-footer">
-      <div class="mobile-footer-inner">
-        <div class="mobile-footer-total">
-          <span class="mobile-footer-label">الإجمالي</span>
-          <span class="mobile-footer-value" id="mobile-summary-total">0 ر.س</span>
-        </div>
-        <button class="mobile-place-order" onclick="placeOrder()">
-          <i data-lucide="check-circle" style="width:18px;height:18px"></i> تأكيد الطلب
-        </button>
       </div>
     </div>
   </div>
 </main>
+
 <!-- ==================== PAGE: CONFIRMATION ==================== -->
 <main id="page-confirmation" class="page">
   <div class="confirmation-page">
-    <div class="confirm-icon" style="background:none;box-shadow:none;display:flex;justify-content:center;align-items:center;color:var(--success)"><i data-lucide="check-circle" style="width:80px;height:80px"></i></div>
-    <h1 style="display:flex;align-items:center;justify-content:center;gap:10px">تم تأكيد طلبك! <i data-lucide="party-popper" style="width:28px;height:28px;color:var(--accent)"></i></h1>
-    <p class="subtitle">شكراً لتسوقك من <span data-store-name>متجرنا</span><br/>سيتم التواصل معك قريباً لتأكيد موعد التوصيل</p>
+    <div class="confirm-icon"><i data-lucide="check-circle" style="width:80px;height:80px"></i></div>
+    <h1 style="display:flex;align-items:center;justify-content:center;gap:10px;color:#1A1A2E">تم تأكيد طلبك! 🎉</h1>
+    <p class="subtitle" style="color:#6B7280;font-size:1rem">شكراً لطلبك من <span data-store-name>Food Express</span><br/>سيتم التواصل معك قريباً لتأكيد موعد التوصيل</p>
     <div class="order-number-box">
       <p class="label">رقم طلبك</p>
       <p class="number" id="order-number-display">ORD-000000</p>
     </div>
-    <div class="confirmation-summary" style="background:var(--bg);border-radius:var(--radius);padding:20px;margin-bottom:32px;font-size:0.95rem;color:var(--text-light);line-height:1.8;text-align:right">
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>المجموع الفرعي</strong><span id="order-confirm-subtotal">0 ر.س</span></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>رسوم التوصيل</strong><span id="order-confirm-shipping">0 ر.س</span></div>
-      <div id="confirm-discount-row" style="display:flex;justify-content:space-between;margin-bottom:10px;display:none"><strong>الخصم</strong><span id="order-confirm-discount" style="color:#22c55e;font-weight:700">0 ر.س</span></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>المنطقة</strong><span id="order-confirm-zone">-</span></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>العنوان</strong><span id="order-confirm-address">-</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:800;border-top:1px dashed rgba(0,0,0,0.12);padding-top:12px;color:var(--text-strong)"><span>الإجمالي</span><span id="order-confirm-total">0 ر.س</span></div>
+    <div style="background:#FFF8F0;border-radius:12px;padding:20px;margin-bottom:28px;font-size:0.9rem;color:#6B7280;line-height:1.8;text-align:right">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>المجموع الفرعي</strong><span id="order-confirm-subtotal">0 ₪</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>رسوم التوصيل</strong><span id="order-confirm-shipping">0 ₪</span></div>
+      <div id="confirm-discount-row" style="display:flex;justify-content:space-between;margin-bottom:8px;display:none"><strong>الخصم</strong><span id="order-confirm-discount" style="color:#22C55E;font-weight:700">0 ₪</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>المنطقة</strong><span id="order-confirm-zone">-</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>العنوان</strong><span id="order-confirm-address">-</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;border-top:1px dashed #F0EBE0;padding-top:10px;color:#1A1A2E"><span>الإجمالي</span><span id="order-confirm-total">0 ₪</span></div>
     </div>
-    <div style="background:var(--bg);border-radius:var(--radius);padding:20px;margin-bottom:32px;font-size:0.9rem;color:var(--text-light);line-height:2;text-align:right">
-      <p style="display:flex;align-items:center;gap:8px"><i data-lucide="package" style="width:16px;height:16px"></i> سيتم تجهيز طلبك خلال يوم عمل واحد</p>
-      <p style="display:flex;align-items:center;gap:8px"><i data-lucide="truck" style="width:16px;height:16px"></i> التوصيل خلال 24-48 ساعة</p>
-      <p style="display:flex;align-items:center;gap:8px"><i data-lucide="phone" style="width:16px;height:16px"></i> سنتواصل معك على رقم الجوال المُدخل</p>
+    <div style="background:#F0FDF4;border-radius:12px;padding:18px;margin-bottom:24px;font-size:0.88rem;color:#6B7280;line-height:2;text-align:right">
+      <p style="display:flex;align-items:center;gap:8px"><i data-lucide="fire" style="width:16px;height:16px;color:#E63946"></i>يتم تجهيز طلبك الآن</p>
+      <p style="display:flex;align-items:center;gap:8px"><i data-lucide="truck" style="width:16px;height:16px;color:#F4A261"></i>التوصيل خلال 30-45 دقيقة</p>
+      <p style="display:flex;align-items:center;gap:8px"><i data-lucide="phone" style="width:16px;height:16px;color:#22C55E"></i>سنتصل على رقمك لتأكيد الطلب</p>
     </div>
-    <button class="back-home-btn" onclick="showPage('home')" style="display:inline-flex;align-items:center;gap:8px">
-      <i data-lucide="shopping-bag" style="width:18px;height:18px"></i> مواصلة التسوق
-    </button>
+    <button class="back-home-btn" onclick="showPage('home')"><i data-lucide="utensils" style="width:18px;height:18px"></i>اطلب مرة أخرى</button>
   </div>
 </main>
 
 <!-- ===== WhatsApp Float ===== -->
-<a href="https://wa.me/9660000000" class="whatsapp-float" title="تواصل معنا على واتساب" aria-label="واتساب">
+<a href="https://wa.me/970599775099" class="whatsapp-float" title="تواصل معنا على واتساب" aria-label="واتساب">
   <i data-lucide="message-circle" style="width:28px;height:28px"></i>
 </a>
 
@@ -406,8 +1369,32 @@
 <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
 <script src="api.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script>
+  // Override applyStoreSettings to use food-specific rendering
+  const _origApply = typeof applyStoreSettings !== 'undefined' ? applyStoreSettings : null;
+  
+  // Patch category rendering to use food chip style
+  window._renderCategoryChip = function(cat, isActive) {
+    const hasImg = cat.image && cat.image.length > 2;
+    return `<div class="category-chip ${isActive ? 'active' : ''}" onclick="filterByCategory('${cat.id}')" data-cat-id="${cat.id}">
+      ${hasImg 
+        ? `<img src="${cat.image}" alt="${cat.name}" class="category-chip-img" onerror="this.outerHTML='<span class=\\'category-chip-emoji\\'>'+(${JSON.stringify(cat.emoji || '🍽️')})+'</span>'" />`
+        : `<span class="category-chip-emoji">${cat.emoji || '🍽️'}</span>`
+      }
+      <span class="category-chip-name">${cat.name}</span>
+    </div>`;
+  };
+
+  // Patch feature highlights rendering
+  window._renderFeatureItem = function(f) {
+    return `<div class="feature-item">
+      <div class="feature-icon"><i data-lucide="${f.icon || 'star'}" style="width:26px;height:26px"></i></div>
+      <h3>${f.title}</h3>
+      <p>${f.text}</p>
+    </div>`;
+  };
+
   lucide.createIcons();
 </script>
 </body>

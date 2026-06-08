@@ -260,18 +260,18 @@ function renderFeatureHighlights(highlights) {
   const container = document.getElementById('feature-highlights');
   if (!container) return;
   const defaults = [
-    { icon: 'truck', title: 'توصيل سريع', text: 'خلال 24-48 ساعة لجميع مناطق المملكة' },
-    { icon: 'shield-check', title: 'دفع آمن', text: 'جميع وسائل الدفع الإلكتروني مقبولة' },
-    { icon: 'refresh-cw', title: 'إرجاع مجاني', text: 'سياسة إرجاع مرنة خلال 14 يوم' },
-    { icon: 'gem', title: 'منتجات أصلية', text: '100% منتجات أصلية مع ضمان الجودة' }
+    { icon: 'flame', title: 'وجبات طازجة', text: 'مكونات طازجة يومياً بأعلى معايير الجودة' },
+    { icon: 'clock', title: 'توصيل سريع', text: 'وجبتك ساخنة على بابك خلال 30-45 دقيقة' },
+    { icon: 'banknote', title: 'دفع مريح', text: 'نقداً عند الاستلام أو بطاقة ائتمانية' },
+    { icon: 'headphones', title: 'دعم 24/7', text: 'فريق خدمة العملاء متاح على مدار الساعة' }
   ];
   const cards = Array.isArray(highlights) && highlights.length ? highlights.filter(item => item && (item.title || item.text)) : [];
   const items = cards.length ? cards : defaults;
   container.innerHTML = items.map(item => `
-    <div style="padding:24px;display:flex;flex-direction:column;align-items:center">
-      <div style="margin-bottom:12px;color:var(--accent)"><i data-lucide="${item.icon || 'sparkles'}" style="width:40px;height:40px"></i></div>
-      <h3 style="font-weight:700;margin-bottom:6px">${item.title || ''}</h3>
-      <p style="opacity:0.75;font-size:0.9rem">${item.text || ''}</p>
+    <div class="feature-item">
+      <div class="feature-icon"><i data-lucide="${item.icon || 'star'}" style="width:26px;height:26px"></i></div>
+      <h3>${item.title || ''}</h3>
+      <p>${item.text || ''}</p>
     </div>
   `).join('');
   if (window.lucide) lucide.createIcons();
@@ -408,29 +408,22 @@ function renderCategories() {
       return normalizedId && arr.findIndex(item => String(item.id || '').trim() === normalizedId) === idx;
     });
 
-  const allCard = `
-    <div class="cat-card ${currentCategory === 'all' ? 'active' : ''}" onclick="selectCategory('all')">
-      <div class="cat-icon cat-icon-all">
-        <div class="cat-icon-placeholder">
-          <i data-lucide="shopping-bag" style="width:24px;height:24px"></i>
-        </div>
-      </div>
-      <div class="cat-name">الكل</div>
+  const allChip = `<div class="category-chip all-chip ${currentCategory === 'all' ? 'active' : ''}" onclick="filterByCategory('all')">
+    <span class="category-chip-label">القائمة الكاملة</span>
+  </div>`;
+
+  const categoryChips = categoriesToRender.map(c => {
+    const hasImg = c.image && c.image.length > 2;
+    return `<div class="category-chip ${currentCategory === String(c.id) ? 'active' : ''}" onclick="filterByCategory('${c.id}')">
+      ${hasImg
+        ? `<img src="${c.image}" alt="${c.name}" class="category-chip-img" onerror="this.outerHTML='<span class=\'category-chip-emoji\'>${c.emoji || '🍽️'}</span>'" />`
+        : `<span class="category-chip-emoji">${c.emoji || '🍽️'}</span>`
+      }
+      <span class="category-chip-name">${c.name}</span>
     </div>`;
-
-  const categoryCards = categoriesToRender.map(c => {
-    const imageContent = c.image
-      ? `<img src="${c.image}" alt="${c.name}" loading="lazy" />`
-      : `<div class="cat-icon-placeholder"><i data-lucide="image" style="width:24px;height:24px"></i></div>`;
-
-    return `
-      <div class="cat-card ${currentCategory === String(c.id) ? 'active' : ''}" onclick="selectCategory('${c.id}')">
-        <div class="cat-icon">${imageContent}</div>
-        <div class="cat-name">${c.name}</div>
-      </div>`;
   }).join('');
 
-  container.innerHTML = allCard + categoryCards;
+  container.innerHTML = allChip + categoryChips;
   if (window.lucide) lucide.createIcons();
 }
 
@@ -438,6 +431,12 @@ function selectCategory(catId) {
   currentCategory = catId;
   renderCategories();
   renderProducts();
+}
+
+function filterByCategory(catId) {
+  selectCategory(catId);
+  const productsSection = document.getElementById('products');
+  if (productsSection) productsSection.scrollIntoView({ behavior: 'smooth' });
 }
 
 function getCurrency() {
@@ -596,10 +595,10 @@ function renderCart() {
   if (cart.length === 0) {
     container.innerHTML = `
       <div class="cart-empty">
-        <i data-lucide="shopping-bag" class="cart-empty-icon"></i>
+        <i data-lucide="utensils" class="cart-empty-icon"></i>
         <h3>سلتك فارغة</h3>
-        <p>اكتشفي تشكيلتنا الفاخرة وابدئي التسوق</p>
-        <button class="cart-empty-cta" onclick="closeCart()">تسوقي الآن</button>
+        <p>أضف وجبتك المفضلة الآن وابدأ الطلب مباشرة.</p>
+        <button class="cart-empty-cta" onclick="closeCart()">تصفح القائمة</button>
       </div>
     `;
     if (window.lucide) lucide.createIcons();
@@ -721,7 +720,7 @@ function openQuickLinkModal(key) {
   const links = {
     about: {
       title: 'من نحن',
-      body: currentStore.aboutText ? `<div>${currentStore.aboutText}</div>` : `<p>${storeName} هو متجر إلكتروني متخصص في منتجات التجميل والعناية بالبشرة. نقدم تجربة تسوق فاخرة، منتجات أصلية، وخدمة عملاء سريعة وودية.</p><p>هدفنا هو أن تكوني مشرقة وواثقة في كل يوم، من خلال مجموعة منتقاة من أفضل الماركات العالمية والمحلية.</p>`
+      body: currentStore.aboutText ? `<div>${currentStore.aboutText}</div>` : `<p>${storeName} هو مطعم توصيل يقدم وجبات طازجة وسريعة مباشرة إلى باب منزلك. نركز على الجودة، النكهة، وسهولة الطلب عبر الإنترنت.</p><p>هدفنا هو أن تكون تجربة الطلب سهلة وسريعة، وأن تصل طلباتك ساخنة ولذيذة في الوقت المحدد.</p>`
     },
     contact: {
       title: 'تواصل معنا',

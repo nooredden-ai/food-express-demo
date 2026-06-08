@@ -1,43 +1,10 @@
 [
-  {
-    "id": "all",
-    "name": "الكل",
-    "emoji": "🛍️"
-  },
-  {
-    "id": "face",
-    "name": "العناية بالوجه",
-    "emoji": "",
-    "image": "/images/categories/1779565055273-H7f2d.jpg"
-  },
-  {
-    "id": "perfume",
-    "name": "العطور",
-    "emoji": "",
-    "image": "/images/categories/1779561221002-JX2Zx.jpg"
-  },
-  {
-    "id": "makeup",
-    "name": "المكياج",
-    "emoji": "",
-    "image": "/images/categories/1779561321725-X0Gma.jpg"
-  },
-  {
-    "id": "hair",
-    "name": "العناية بالشعر",
-    "emoji": "",
-    "image": "/images/categories/1779561542459-Xe43T.jpg"
-  },
-  {
-    "id": "body",
-    "name": "العناية بالجسم",
-    "emoji": "",
-    "image": "/images/categories/1779561533610-HP0Fu.jpg"
-  },
-  {
-    "id": "accessories",
-    "name": "الإكسسوارات",
-    "emoji": "",
-    "image": "/images/categories/1779561603500-l4ujG.jpg"
-  }
+  { "id": "burgers", "name": "برجر", "emoji": "🍔", "image": "/images/categories/category-burgers.jpg" },
+  { "id": "pizza", "name": "بيتزا", "emoji": "🍕", "image": "/images/categories/category-pizza.jpg" },
+  { "id": "sandwiches", "name": "ساندويشات", "emoji": "🥪", "image": "/images/categories/category-sandwiches.jpg" },
+  { "id": "grills", "name": "مشويات", "emoji": "🍗", "image": "/images/categories/category-grills.jpg" },
+  { "id": "sides", "name": "مقبلات", "emoji": "🥗", "image": "/images/categories/category-sides.jpg" },
+  { "id": "desserts", "name": "حلويات", "emoji": "🍰", "image": "/images/categories/category-desserts.jpg" },
+  { "id": "drinks", "name": "مشروبات", "emoji": "🥤", "image": "/images/categories/category-drinks.jpg" },
+  { "id": "offers", "name": "عروض", "emoji": "🏷️", "image": "/images/categories/category-offers.jpg" }
 ]

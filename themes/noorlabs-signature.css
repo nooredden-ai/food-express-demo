@@ -7,36 +7,36 @@
 
 /* ===== CORE THEME CONFIGURATIONS (Scoped to data-theme) ===== */
 [data-theme="noorlabs-signature"] {
-  /* Redesigned Brand Palette */
-  --primary:         #6d28d9; /* Deep violet accent */
-  --primary-light:   #f3e8ff; /* Soft violet background */
-  --secondary:       #7c3aed; /* Vibrant hover violet */
-  --accent:          #6d28d9;
-  --gold:            #6d28d9;
+  /* Redesigned Brand Palette - Minimalist Luxury Fashion */
+  --primary:         #111111; /* Sleek Noir */
+  --primary-light:   #fcfbf9; /* Soft Warm Alabaster */
+  --secondary:       #a3704c; /* Warm Bronze / Antique Gold */
+  --accent:          #a3704c;
+  --gold:            #c5a059;
   
   /* Layout Surfaces */
-  --bg:              #fafafa; /* Minimal light background */
+  --bg:              #faf9f6; /* Minimal warm ivory background */
   --surface:         #ffffff; /* Card background */
-  --surface-strong:  #f8fafc; /* Subtle secondary background */
-  --surface-soft:    #f8fafc;
-  --border:          #e2e8f0; /* Crisp slate-light borders */
+  --surface-strong:  #f4f1ea; /* Soft linen secondary background */
+  --surface-soft:    #fcfbf9;
+  --border:          #e6e2d8; /* Elegant thin borders */
   
   /* Semantic Colors */
-  --success:         #059669; /* Rich green */
-  --danger:          #dc2626; /* Clear red */
+  --success:         #2d6a4f; /* Muted olive forest green */
+  --danger:          #b23b3b; /* Soft burgundy red */
   
   /* Typography Hierarchy */
-  --text:            #1e293b; /* Slate-800 for body text (WCAG AAA) */
-  --text-strong:     #0f172a; /* Slate-900 for titles (WCAG AAA) */
-  --text-light:      #64748b; /* Slate-500 for secondary text */
+  --text:            #2a2a2a; /* Deep charcoal for high contrast readability */
+  --text-strong:     #111111; /* Off-black for premium bold headers */
+  --text-light:      #767676; /* Sophisticated gray for details */
   
   /* Shadows and Roundness */
-  --shadow-sm:       0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow:          0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg:       0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --radius:          12px;
-  --radius-sm:       8px;
-  --transition:      0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm:       0 2px 8px rgba(0, 0, 0, 0.02);
+  --shadow:          0 8px 20px -6px rgba(0, 0, 0, 0.04);
+  --shadow-lg:       0 20px 45px -10px rgba(163, 112, 76, 0.06), 0 10px 30px -15px rgba(0, 0, 0, 0.05);
+  --radius:          8px; /* Sharper corners for luxury look */
+  --radius-sm:       4px;
+  --transition:      0.3s cubic-bezier(0.25, 1, 0.5, 1);
   --font:            'Cairo', system-ui, -apple-system, sans-serif;
 }
 
@@ -129,7 +129,7 @@ body[data-theme="noorlabs-signature"]::before {
 [data-theme="noorlabs-signature"] .top-search input[type="search"]:focus {
   border-color: var(--primary) !important;
   background: #ffffff !important;
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(163, 112, 76, 0.08) !important;
 }
 
 /* Header Action Buttons */
@@ -207,9 +207,9 @@ body[data-theme="noorlabs-signature"]::before {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
-  background: rgba(109, 40, 217, 0.06) !important;
+  background: rgba(163, 112, 76, 0.06) !important;
   color: var(--primary) !important;
-  border: 1px solid rgba(109, 40, 217, 0.12) !important;
+  border: 1px solid rgba(163, 112, 76, 0.12) !important;
   border-radius: 9999px !important;
   padding: 6px 14px !important;
   font-weight: 700 !important;
@@ -251,14 +251,14 @@ body[data-theme="noorlabs-signature"]::before {
   font-weight: 700 !important;
   font-size: 0.95rem !important;
   border: none !important;
-  box-shadow: 0 8px 20px -4px rgba(109, 40, 217, 0.2) !important;
+  box-shadow: 0 8px 20px -4px rgba(163, 112, 76, 0.2) !important;
   transition: all var(--transition) !important;
 }
 
 [data-theme="noorlabs-signature"] .hero-cta:hover {
   background: var(--secondary) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 12px 24px -4px rgba(109, 40, 217, 0.3) !important;
+  box-shadow: 0 12px 24px -4px rgba(163, 112, 76, 0.3) !important;
 }
 
 [data-theme="noorlabs-signature"] .hero-banner {
@@ -361,7 +361,7 @@ body[data-theme="noorlabs-signature"]::before {
 [data-theme="noorlabs-signature"] .cat-card.active .cat-icon {
   border-color: var(--primary) !important;
   border-width: 2px !important;
-  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.12) !important;
+  box-shadow: 0 0 0 4px rgba(163, 112, 76, 0.12) !important;
 }
 
 [data-theme="noorlabs-signature"] .cat-card .cat-name {
@@ -399,7 +399,7 @@ body[data-theme="noorlabs-signature"]::before {
 
 [data-theme="noorlabs-signature"] .product-card:hover {
   transform: translateY(-5px) !important;
-  border-color: rgba(109, 40, 217, 0.18) !important;
+  border-color: rgba(163, 112, 76, 0.18) !important;
   box-shadow: var(--shadow-lg) !important;
 }
 
@@ -515,14 +515,14 @@ body[data-theme="noorlabs-signature"]::before {
   font-size: 0.88rem !important;
   font-weight: 700 !important;
   margin-top: 10px !important;
-  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.1) !important;
+  box-shadow: 0 4px 10px rgba(163, 112, 76, 0.1) !important;
   transition: all var(--transition) !important;
 }
 
 [data-theme="noorlabs-signature"] .add-to-cart-btn:hover {
   background: var(--secondary) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 6px 14px rgba(109, 40, 217, 0.2) !important;
+  box-shadow: 0 6px 14px rgba(163, 112, 76, 0.2) !important;
 }
 
 /* ===== SLEEK CART DRAWER ===== */
@@ -660,13 +660,13 @@ body[data-theme="noorlabs-signature"]::before {
   font-weight: 700 !important;
   background: var(--primary) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.12) !important;
+  box-shadow: 0 4px 12px rgba(163, 112, 76, 0.12) !important;
   transition: all var(--transition) !important;
 }
 
 [data-theme="noorlabs-signature"] .checkout-btn:hover {
   background: var(--secondary) !important;
-  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.2) !important;
+  box-shadow: 0 6px 16px rgba(163, 112, 76, 0.2) !important;
 }
 
 [data-theme="noorlabs-signature"] .cart-continue-btn {
@@ -750,7 +750,7 @@ body[data-theme="noorlabs-signature"]::before {
 [data-theme="noorlabs-signature"] .form-group textarea:focus {
   border-color: var(--primary) !important;
   background: #ffffff !important;
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(163, 112, 76, 0.08) !important;
 }
 
 /* Force Static Labels above inputs */
@@ -799,13 +799,13 @@ body[data-theme="noorlabs-signature"]::before {
 }
 
 [data-theme="noorlabs-signature"] .payment-option:hover {
-  border-color: rgba(109, 40, 217, 0.25) !important;
+  border-color: rgba(163, 112, 76, 0.25) !important;
   background: #ffffff !important;
 }
 
 [data-theme="noorlabs-signature"] .payment-option.active {
   border-color: var(--primary) !important;
-  background: rgba(109, 40, 217, 0.02) !important;
+  background: rgba(163, 112, 76, 0.02) !important;
 }
 
 [data-theme="noorlabs-signature"] .payment-option input[type="radio"] {
@@ -924,13 +924,13 @@ body[data-theme="noorlabs-signature"]::before {
   font-size: 1rem !important;
   font-weight: 700 !important;
   transition: all var(--transition) !important;
-  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.12) !important;
+  box-shadow: 0 4px 12px rgba(163, 112, 76, 0.12) !important;
 }
 
 [data-theme="noorlabs-signature"] .desktop-place-order:hover {
   background: var(--secondary) !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.2) !important;
+  box-shadow: 0 6px 16px rgba(163, 112, 76, 0.2) !important;
 }
 
 /* ===== CONFIRMATION PAGE ===== */

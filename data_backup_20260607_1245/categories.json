@@ -1,0 +1,55 @@
+[
+  {
+    "id": "all",
+    "name": "الكل",
+    "emoji": "🛍️"
+  },
+  {
+    "id": "dresses",
+    "name": "فساتين",
+    "emoji": "👗",
+    "image": "/images/categories/dress_evening.png"
+  },
+  {
+    "id": "abayas",
+    "name": "عبايات",
+    "emoji": "✨",
+    "image": "/images/categories/abaya_classic.png"
+  },
+  {
+    "id": "tops",
+    "name": "بلوزات وقمصان",
+    "emoji": "👚",
+    "image": "/images/categories/shirt_linen.png"
+  },
+  {
+    "id": "pants",
+    "name": "بنطلونات",
+    "emoji": "👖",
+    "image": "/images/categories/pants_trouser.png"
+  },
+  {
+    "id": "shoes",
+    "name": "أحذية",
+    "emoji": "👠",
+    "image": "/images/categories/shoes_heels.png"
+  },
+  {
+    "id": "handbags",
+    "name": "حقائب ومحافظ",
+    "emoji": "👜",
+    "image": "/images/categories/handbag_luxury.png"
+  },
+  {
+    "id": "accessories",
+    "name": "إكسسوارات",
+    "emoji": "🕶️",
+    "image": "/images/products/shoes_heels.png"
+  },
+  {
+    "id": "new_arrivals",
+    "name": "وصل حديثاً",
+    "emoji": "🌟",
+    "image": "/images/categories/dress_evening.png"
+  }
+]

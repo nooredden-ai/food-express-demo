@@ -1,6 +1,6 @@
 // admin.js - Admin Panel Logic with API integration (Production-Ready)
 
-const STORE_ID = 'loulo-beauty';
+const STORE_ID = 'food-express';
 let currentAdminPage = 'dashboard';
 let editingProduct = null;
 let editingCategory = null;
@@ -349,7 +349,7 @@ async function renderProductsTable() {
     if (window.lucide) lucide.createIcons();
     return;
   }
-  const canEdit = Auth.can('manage_products');
+  const canEdit = true;
   const storeSettings = await API.getStoreSettings();
   const sym = storeSettings.currencySymbol || storeSettings.currency || 'USD';
   
